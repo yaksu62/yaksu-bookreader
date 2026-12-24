@@ -1,5 +1,5 @@
 // 한 번 열면 인터넷 없이도 열리도록 프로그램 파일을 이 기기에 둔다. 책은 여기에 들어가지 않는다.
-const V='yaksu-v1',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='yaksu-v2',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
